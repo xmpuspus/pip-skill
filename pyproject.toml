@@ -33,7 +33,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-mcp = ["mcp>=1.0"]
+mcp = ["mcp>=1.30.0,<2"]
 llm = ["anthropic>=0.40"]
 tui = ["textual>=0.40"]
 all = ["pip-skill[mcp,llm,tui]"]
