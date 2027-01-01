@@ -14,6 +14,8 @@ jobs:
         os: [ubuntu-latest, macos-latest, windows-latest]
         python-version: ["3.11", "3.12", "3.13"]
     runs-on: ${{ matrix.os }}
+    env:
+      UV_PYTHON: ${{ matrix.python-version }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v4
@@ -22,6 +24,12 @@ jobs:
           cache-dependency-glob: "uv.lock"
       - run: uv python install ${{ matrix.python-version }}
       - run: uv sync --all-extras --dev
+      - name: Verify matrix Python
+        run: >-
+          uv run python -c "import sys;
+          actual = '.'.join(map(str, sys.version_info[:2]));
+          print('Expected Python', sys.argv[1], 'running', sys.version);
+          sys.exit(actual != sys.argv[1])" "${{ matrix.python-version }}"
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest --tb=short -q
