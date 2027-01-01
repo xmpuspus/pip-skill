@@ -194,6 +194,12 @@ introspection pass:
 | OpenCode | `--format opencode` | `AGENTS.md` |
 | MCP server | `--mcp` | FastMCP Python server, identifier-validated |
 
+For `--mcp`, install `pip-skill[mcp]` in the Python environment that runs
+`scripts/mcp-server.py`. The generated server uses the [official Python
+SDK](https://pypi.org/project/mcp/) (`mcp>=1.30.0,<2`). The `FastMCP` class
+comes from that SDK. Existing servers need their runtime dependency updated
+even if you regenerate the skill.
+
 The generated `SKILL.md` follows the open
 [Agent Skills](https://agentskills.io) standard, so it works with
 many AI coding tools that consume the spec: Claude Code, Cursor,
